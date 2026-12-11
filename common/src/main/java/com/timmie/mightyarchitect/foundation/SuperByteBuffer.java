@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.MeshData;
 *///?}
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-//? if >=26.3 {
+//? if =26.3 {
 /*import com.mojang.renderpearl.api.vertex.VertexFormat;
 import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 *///?} else if >=26 {
@@ -108,7 +108,11 @@ public class SuperByteBuffer {
 		/*BufferBuilder.DrawState drawState = meshData.drawState();
 		*///?}
 		this.vertexCount = drawState.vertexCount();
-		//? if >=26 {
+		// 26.4 dropped the format from DrawState. SchematicRenderer builds these meshes as BLOCK.
+		//? if >=26.4 {
+		/*VertexFormat format = com.mojang.blaze3d.vertex.DefaultVertexFormat.BLOCK;
+		this.formatSize = format.getVertexSize();
+		*///?} else if >=26 {
 		VertexFormat format = drawState.format();
 		this.formatSize = format.getVertexSize();
 		//?} else {

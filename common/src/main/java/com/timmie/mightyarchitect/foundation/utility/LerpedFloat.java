@@ -145,10 +145,10 @@ public class LerpedFloat {
 
 		Chaser IDLE = (c, s, t) -> (float) c;
 		Chaser EXP = exp(Double.MAX_VALUE);
-		Chaser LINEAR = (c, s, t) -> (float) (c + Mth.clamp(t - c, -s, s));
+		Chaser LINEAR = (c, s, t) -> (float) (c + VecHelper.clampMagnitude(t - c, s));
 
 		static Chaser exp(double maxEffectiveSpeed) {
-			return (c, s, t) -> (float) (c + Mth.clamp((t - c) * s, -maxEffectiveSpeed, maxEffectiveSpeed));
+			return (c, s, t) -> (float) (c + VecHelper.clampMagnitude((t - c) * s, maxEffectiveSpeed));
 		}
 
 		float chase(double current, double speed, double target);

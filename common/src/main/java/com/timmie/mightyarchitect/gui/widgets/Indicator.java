@@ -38,7 +38,9 @@ public class Indicator extends AbstractSimiWidget {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractWidgetRenderState(GuiGraphicsExtractor ms) {
+	*///?} else if >=26 {
 	public void extractWidgetRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks ) {
 	//?} else if >=1.20 {
 	/*public void renderWidget(GuiGraphics ms, int mouseX, int mouseY, float partialTicks ) {

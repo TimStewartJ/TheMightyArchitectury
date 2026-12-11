@@ -14,7 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundSource;
 *///?}
 import net.minecraft.util.RandomSource;
-//? if >=26.3 {
+//? if =26.3 {
 /*import net.minecraft.util.Continuation;
 import net.minecraft.world.level.blockscan.BlockMatcher;
 import net.minecraft.world.level.blockscan.BlockStateConsumer;
@@ -167,7 +167,8 @@ public class TemplateBlockAccess extends WrappedWorld {
 	// the origin instead, which on a client is all unloaded, so every 26.3 schematic came out air.
 	// Answering the scan from getBlockState keeps vanilla's saver, its file format and its block
 	// order (it sorts what the scan returns).
-	//? if >=26.3 {
+	// 26.4 removed fillFromWorld entirely; Schematic reads the local block map directly.
+	//? if =26.3 {
 	/*@Override
 	public BlockMatcher findBlocksIn(BlockPos from, BlockPos to) {
 		return new BlockMatcher(this) {

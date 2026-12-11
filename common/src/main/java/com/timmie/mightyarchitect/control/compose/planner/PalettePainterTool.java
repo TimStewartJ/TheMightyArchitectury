@@ -60,7 +60,7 @@ public class PalettePainterTool extends WallDecorationToolBase {
 	@Override
 	public void handleKeyInput(int key) {
 		//? if >=1.21.10 {
-		KeyEvent keyEvent = new KeyEvent(key, 0, 0);
+		KeyEvent keyEvent = Keyboard.press(key);
 		Optional<KeyMapping> mapping = Arrays.stream(Minecraft.getInstance().options.keyHotbarSlots).filter(keyMapping -> keyMapping.matches(keyEvent)).findFirst();
 		//?} else {
 		/*Optional<KeyMapping> mapping = Arrays.stream(Minecraft.getInstance().options.keyHotbarSlots).filter(keyMapping -> keyMapping.matches(key, 0)).findFirst();
