@@ -143,7 +143,9 @@ public class ScrollInput extends AbstractSimiWidget {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractWidgetRenderState(GuiGraphicsExtractor poseStack) {
+	*///?} else if >=26 {
 	public void extractWidgetRenderState(GuiGraphicsExtractor poseStack, int i, int j, float f) {
 	//?} else if >=1.20 {
 	/*public void renderWidget(GuiGraphics poseStack, int i, int j, float f) {

@@ -370,7 +370,10 @@ public class PalettePickerScreen extends AbstractSimiScreen {
 		}
 
 		@Override
-		//? if >=26 {
+		//? if >=26.4 {
+		/*public void extractWidgetRenderState(GuiGraphicsExtractor ms) {
+			super.extractWidgetRenderState(ms);
+		*///?} else if >=26 {
 		public void extractWidgetRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
 			super.extractWidgetRenderState(ms, mouseX, mouseY, partialTicks);
 		//?} else if >=1.20 {

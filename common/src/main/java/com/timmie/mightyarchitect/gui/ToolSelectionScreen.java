@@ -28,7 +28,6 @@ import net.minecraft.client.gui.screens.Screen;
 /*
 *///?}
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -70,7 +69,7 @@ public class ToolSelectionScreen extends Screen {
 	}
 
 	public void select(int index) {
-		selection = Mth.clamp(index, 0, tools.size() - 1);
+		selection = Math.min(Math.max(index, 0), tools.size() - 1);
 	}
 
 	//? if >=26 {

@@ -38,7 +38,8 @@ jobs:
         # SDL, which 26.3 moved to. This is the only harness that sends OS-level input, and the
         # first time it ran on anything but 1.20.2 it found two bugs every other suite had passed -
         # a save that threw from 1.21.6 on, and menu shortcuts that never arrived on 26.3.
-        mc: ["1.20.2", "26.3"]
+        # Keep 26.3's sketch scan alongside 26.4's new structure loader and GUI callbacks.
+        mc: ["1.20.2", "26.3", "26.4"]
     steps:
       - uses: actions/checkout@v7
         with:

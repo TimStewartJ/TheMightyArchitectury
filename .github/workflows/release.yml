@@ -98,6 +98,7 @@ jobs:
           - { mc: "26.1",    loader2: neoforge }
           - { mc: "26.2",    loader2: neoforge }
           - { mc: "26.3",    loader2: neoforge }
+          - { mc: "26.4",    loader2: neoforge }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -171,6 +172,7 @@ jobs:
           - { mc: "26.1",    loader2: neoforge }
           - { mc: "26.2",    loader2: neoforge }
           - { mc: "26.3",    loader2: neoforge }
+          - { mc: "26.4",    loader2: neoforge }
     steps:
       - uses: actions/checkout@v7
         with:

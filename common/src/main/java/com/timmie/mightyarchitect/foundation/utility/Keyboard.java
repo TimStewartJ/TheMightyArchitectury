@@ -10,6 +10,17 @@ import net.minecraft.client.Minecraft;
  * constants, so each version's jar simply carries its own numbers.
  */
 public class Keyboard {
+	// Synthetic event for matching an incoming key against vanilla bindings.
+	//? if >=26.4 {
+	/*public static net.minecraft.client.input.KeyEvent press(int key) {
+		return new net.minecraft.client.input.KeyEvent(key, 0, 0, false);
+	}
+	*///?} else if >=1.21.10 {
+	public static net.minecraft.client.input.KeyEvent press(int key) {
+		return new net.minecraft.client.input.KeyEvent(key, 0, 0);
+	}
+	//?}
+
 
 	public static final int PRESS = InputConstants.PRESS;
 	public static final int HOLD = InputConstants.REPEAT;

@@ -89,7 +89,9 @@ public class Label extends AbstractSimiWidget {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractWidgetRenderState(GuiGraphicsExtractor matrixStack) {
+	*///?} else if >=26 {
 	public void extractWidgetRenderState(GuiGraphicsExtractor matrixStack, int mouseX, int mouseY, float partialTicks) {
 	//?} else if >=1.20 {
 	/*public void renderWidget(GuiGraphics matrixStack, int mouseX, int mouseY, float partialTicks) {

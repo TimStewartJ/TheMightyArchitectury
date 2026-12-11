@@ -4,6 +4,13 @@ All notable changes to The Mighty Architectury. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One entry covers every Minecraft version
 the release ships for; version-specific notes say which versions they apply to.
 
+## [Unreleased]
+
+### Added
+
+- **Minecraft 26.4** on Fabric and NeoForge (beta). Requires Java 25 and either Fabric Loader
+  0.20.1 or newer with Fabric API, or NeoForge 26.4.0.19-beta or newer.
+
 ## [3.2.2] - 2026-11-12
 
 ### Fixed

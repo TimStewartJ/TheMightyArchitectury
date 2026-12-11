@@ -1,5 +1,6 @@
 package com.timmie.mightyarchitect.control.compose.planner;
 
+import com.timmie.mightyarchitect.foundation.utility.Keyboard;
 import com.timmie.mightyarchitect.control.ArchitectManager;
 import com.timmie.mightyarchitect.control.design.DesignLayer;
 import net.minecraft.ChatFormatting;
@@ -49,7 +50,7 @@ public class LayerStyleTool extends WallDecorationToolBase {
 			return;
 
 		//? if >=1.21.10 {
-		KeyEvent keyEvent = new KeyEvent(key, 0, 0);
+		KeyEvent keyEvent = Keyboard.press(key);
 		Optional<KeyMapping> mapping = Arrays.stream(Minecraft.getInstance().options.keyHotbarSlots).filter(keyMapping -> keyMapping.matches(keyEvent)).findFirst();
 		//?} else {
 		/*Optional<KeyMapping> mapping = Arrays.stream(Minecraft.getInstance().options.keyHotbarSlots).filter(keyMapping -> keyMapping.matches(key, 0)).findFirst();
