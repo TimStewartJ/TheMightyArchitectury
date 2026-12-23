@@ -11,11 +11,13 @@ import com.timmie.mightyarchitect.control.palette.PaletteStorage;
 import com.timmie.mightyarchitect.control.storage.ArchitectResources;
 import com.timmie.mightyarchitect.control.storage.JsonStorage;
 import com.timmie.mightyarchitect.test.unit.MinecraftBootstrap.Bootstrapped;
+import net.minecraft.SharedConstants;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -39,8 +41,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DisplayName("Built-in content")
 class BuiltInResourcesTest {
 
-	/** The built-in palettes that use blocks newer than the oldest Minecraft the mod supports. */
-	private static final Set<String> NEEDS_NEWER_BLOCKS = Set.of("Cherry", "Pale Oak");
+	/**
+	 * The built-in palettes that use blocks newer than the oldest Minecraft the mod supports, and the
+	 * data version of the first release that has those blocks outside an experiment.
+	 */
+	private static final Map<String, Integer> NEEDS_NEWER_BLOCKS = Map.of(
+		"Cherry", 3463, // 1.20
+		"Pale Oak", 4189); // 1.21.4
 
 	@Test
 	@DisplayName("every built-in theme loads, with its palettes")
@@ -109,13 +116,28 @@ class BuiltInResourcesTest {
 			if (missing.isEmpty())
 				buildable.add(name);
 			else
-				assertTrue(NEEDS_NEWER_BLOCKS.contains(name), path + " (" + name + ") names " + missing
+				assertTrue(NEEDS_NEWER_BLOCKS.containsKey(name), path + " (" + name + ") names " + missing
 					+ ", which this Minecraft version does not have. A palette that is meant to need newer"
 					+ " blocks belongs in NEEDS_NEWER_BLOCKS");
 		}
 
 		assertEquals(buildable, new PaletteStorage().builtInPaletteNames(),
 			"the picker did not offer exactly the palettes this version can build");
+	}
+
+	/**
+	 * The test above asks {@link PaletteDefinition#missingBlocks} what to expect, which is also what
+	 * the picker filters with, so it cannot notice that method going wrong. This one goes by the
+	 * version alone.
+	 */
+	@Test
+	@DisplayName("a palette of newer blocks is offered from the version that added them, and not before")
+	void newerPalettesAppearWithTheirVersion() {
+		List<String> offered = new PaletteStorage().builtInPaletteNames();
+
+		NEEDS_NEWER_BLOCKS.forEach((name, since) -> assertEquals(SharedConstants.WORLD_VERSION >= since,
+			offered.contains(name), name + " belongs in the picker from data version " + since
+				+ " onward, and this is " + SharedConstants.WORLD_VERSION));
 	}
 
 	@Test
