@@ -5,20 +5,20 @@
 # The Mighty Architectury
 
 A port of [simibubi's](https://github.com/simibubi) [The Mighty Architect](https://github.com/simibubi/TheMightyArchitect)
-to Fabric, NeoForge and Forge, maintained for 14 Minecraft versions from 1.19.4 to 26.3. No
+to Fabric, NeoForge and Forge, maintained for 15 Minecraft versions from 1.19.4 to 26.4. No
 third-party multiloader framework: each loader is built with its own official toolkit, so the mod
 has no runtime dependencies beyond the loader itself (plus Fabric API on Fabric). Downloads are on
 [Modrinth](https://modrinth.com/mod/the-mighty-architectury); what changed in each release is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 Every jar is verified the way it ships: the same client test harness runs against the packaged
-artifact on all 27 targets, alongside a dedicated-server test and a JUnit suite, on every change.
+artifact on all 29 targets, alongside a dedicated-server test and a JUnit suite, on every change.
 Bugs still happen — please [report them](https://github.com/TimStewartJ/TheMightyArchitectury/issues)
 with the Minecraft version and loader.
 
 ## Contributing
 
-Everything lives on `main`. One source tree builds 14 Minecraft versions - 27 jars - through
+Everything lives on `main`. One source tree builds 15 Minecraft versions - 29 jars - through
 [Stonecutter](https://stonecutter.kikugie.dev/); there are no per-version branches. The versions are
 listed in `settings.gradle`, and each has its own dependency and metadata values in
 `versions/<mc>/gradle.properties`.
@@ -92,20 +92,20 @@ same way, so keep such comments inside the body.
 ./gradlew ":forge:1.20.1:build"        # the Forge branch only covers 1.19.4 and 1.20.1
 ```
 
-Prefer `compileAll` locally and let CI run the matrices: it validates every version in
-parallel on clean runners, where a full local matrix takes hours and collides with other
-worktrees on ports and Gradle daemons.
+Run the Gradle 9.8 wrapper with JDK 25 (required by Loom 1.19); keep JDKs 17 and 21
+available as toolchains for older nodes. Prefer a single node locally and let CI run the matrices.
+The recorded Fabric journey uses real keyboard and mouse input on 1.20.2, 26.3 and 26.4.
+It saves a build, reads it back and places it in a vanilla world. Keep 26.3 in this test:
+26.4 replaced the sketch scan with a client-side structure load because creating a structure
+from a world now requires a server level.
 
-Minecraft 26.3 now builds against stable NeoForge 26.3.0.76. ModDevGradle 2.0.148 brings NeoForm
-Runtime 2.0.31 and JavaSourceTransformer 2.0.11, which fixes access transformers on anonymous
-class members. Updating the loader alone still fails to recompile `HolderSet$1.contents()`
-with the old toolchain. The local development build now uses the normal decompile-and-recompile
-path, with no node-specific opt-out. CI verifies that path separately before running the usual
-binary-patched build and both runtime client lanes:
+Both 26.4 jars are beta while NeoForge is in beta. CI verifies fresh NeoForge source
+recompilation on 26.3 and 26.4 as well as the usual binary-patched build and runtime tests.
+To run the source check for 26.4:
 
 ```powershell
 $env:CI = 'false'
-./gradlew :neoforge:26.3:build :neoforge:26.3:clientTestClasses :neoforge:26.3:serverTestClasses --init-script scripts/check-neoforge-recompilation.gradle
+./gradlew :neoforge:26.4:build :neoforge:26.4:clientTestClasses :neoforge:26.4:serverTestClasses --init-script scripts/check-neoforge-recompilation.gradle
 Remove-Item Env:CI
 ```
 

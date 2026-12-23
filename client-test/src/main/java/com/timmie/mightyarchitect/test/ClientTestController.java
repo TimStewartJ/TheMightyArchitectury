@@ -658,7 +658,7 @@ public final class ClientTestController {
         int gridY = (window.getGuiScaledHeight() - PALETTE_SCREEN_HEIGHT) / 2 + PALETTE_GRID_Y;
         List<AbstractWidget> paletteButtons = new ArrayList<>();
         for (AbstractWidget widget : widgets) {
-            if (!widget.active || !widget.visible)
+            if (!widget.isActive())
                 continue;
             if (widget.getX() < gridX || widget.getX() >= gridX + PALETTE_GRID_COLUMNS * PALETTE_GRID_SPACING)
                 continue;
@@ -1331,7 +1331,7 @@ public final class ClientTestController {
                 + " drifting ticks)");
 
         // What "Save" in the menu writes, checked in memory on every node. The recorded player
-        // journey saves through the real menu on 1.20.2 and 26.3, reads the file back from disk and
+        // journey saves through the real menu on 1.20.2, 26.3 and 26.4, reads it back and
         // places it with vanilla's /place template.
         StructureTemplate saved = model.writeToTemplate();
         Tag savedBlocks = saved.save(new CompoundTag()).get("blocks");

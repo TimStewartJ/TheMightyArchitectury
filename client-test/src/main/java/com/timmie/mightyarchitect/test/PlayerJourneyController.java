@@ -29,7 +29,6 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -227,8 +226,7 @@ public final class PlayerJourneyController {
 
         CompoundTag tag = JsonStorage.readCompressed(file)
             .orElseThrow(() -> new IllegalStateException("the file is not readable NBT"));
-        StructureTemplate template = new StructureTemplate();
-        template.load(minecraft.level.holderLookup(Registries.BLOCK), tag);
+        StructureTemplate template = McCompat.loadStructure(minecraft.level, tag);
 
         // A template only hands its blocks out filtered by block, so ask for every kind the design
         // has. A kind the design lacks shows up as a shortfall in the entry count instead.
@@ -422,7 +420,7 @@ public final class PlayerJourneyController {
         int gridY = (minecraft.getWindow().getGuiScaledHeight() - 236) / 2 + 68;
         List<AbstractWidget> buttons = new ArrayList<>();
         for (GuiEventListener child : screen.children()) {
-            if (!(child instanceof AbstractWidget widget) || !widget.active || !widget.visible)
+            if (!(child instanceof AbstractWidget widget) || !widget.isActive())
                 continue;
             if (widget.getX() < gridX || widget.getX() >= gridX + 5 * 23)
                 continue;

@@ -10,6 +10,15 @@ import com.timmie.mightyarchitect.control.palette.PaletteDefinition;
 import com.timmie.mightyarchitect.networking.InstantPrintPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+//? if >=26.4 {
+/*import com.timmie.mightyarchitect.foundation.compat.McCompat;
+import net.minecraft.core.Vec3i;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.level.block.Blocks;
+*///?}
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
@@ -333,27 +342,59 @@ public class Schematic {
 	}
 
 	public StructureTemplate writeToTemplate() {
-		final StructureTemplate template = new StructureTemplate();
-		template.setAuthor(Minecraft.getInstance().player.getName()
-			.getString());
-
 		TemplateBlockAccess sketch = getMaterializedSketch();
+		BlockPos origin = sketch.getBounds().getOrigin();
+		BlockPos size = sketch.getBounds().getSize();
+		//? if >=26.4 {
+		/*// createFromWorld now requires a ServerLevel. Feed the client sketch to the public
+		// structure loader instead; vanilla still orders the blocks and writes the final NBT.
+		Map<BlockState, Integer> ids = new HashMap<>();
+		ListTag palette = new ListTag();
+		ListTag blocks = new ListTag();
+		// Include gaps as air, and store positions relative to the bounds, not the world anchor.
+		for (BlockPos pos : BlockPos.betweenClosed(BlockPos.ZERO, size.offset(-1, -1, -1))) {
+			BlockState state = sketch.getBlockMap().getOrDefault(pos.offset(origin), Blocks.AIR.defaultBlockState());
+			int id = ids.computeIfAbsent(state, key -> {
+				palette.add(NbtUtils.writeBlockState(key));
+				return palette.size() - 1;
+			});
+			CompoundTag block = new CompoundTag();
+			block.put(StructureTemplate.BLOCK_TAG_POS, coordinates(pos));
+			block.putInt(StructureTemplate.BLOCK_TAG_STATE, id);
+			blocks.add(block);
+		}
+		CompoundTag tag = new CompoundTag();
+		tag.put(StructureTemplate.SIZE_TAG, coordinates(size));
+		tag.put(StructureTemplate.PALETTE_TAG, palette);
+		tag.put(StructureTemplate.BLOCKS_TAG, blocks);
+		return McCompat.loadStructure(sketch, tag);
+		*///?} else {
+		StructureTemplate template = new StructureTemplate();
+		template.setAuthor(Minecraft.getInstance().player.getName().getString());
 		sketch.localMode(true);
-		// The last argument is what to leave out of the template: nothing. It was one nullable Block
-		// until Minecraft 1.21.5 made it a list that vanilla streams without a null check - and the
-		// null this passed compiles against either, so no build pointed at it while every save from
-		// 1.21.6 on threw.
-		//? if >=1.21.6 {
-		template.fillFromWorld(sketch, sketch.getBounds().getOrigin(), sketch.getBounds().getSize(), false,
-			List.of());
-		//?} else {
-		/*template.fillFromWorld(sketch, sketch.getBounds().getOrigin(), sketch.getBounds().getSize(), false,
-			null);
-		*///?}
-		sketch.localMode(false);
-
+		try {
+			// 1.21.5 replaced the single nullable excluded block with a non-null list.
+			//? if >=1.21.6 {
+			template.fillFromWorld(sketch, origin, size, false, List.of());
+			//?} else {
+			/*template.fillFromWorld(sketch, origin, size, false, null);
+			*///?}
+		} finally {
+			sketch.localMode(false);
+		}
 		return template;
+		//?}
 	}
+
+	//? if >=26.4 {
+	/*private static ListTag coordinates(Vec3i v) {
+		ListTag list = new ListTag();
+		list.add(IntTag.valueOf(v.getX()));
+		list.add(IntTag.valueOf(v.getY()));
+		list.add(IntTag.valueOf(v.getZ()));
+		return list;
+	}
+	*///?}
 
 	public List<InstantPrintPacket> getPackets() {
 		return InstantPrintPacket.sendSchematic(getMaterializedSketch().getBlockMap(), anchor);

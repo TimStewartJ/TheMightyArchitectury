@@ -74,7 +74,12 @@ public abstract class AbstractSimiScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor ms) {
+		int mouseX = ms.mouseX();
+		int mouseY = ms.mouseY();
+		float partialTicks = ms.partialTicks();
+	*///?} else if >=26 {
 	public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
 		// extractBackground draws a darkening overlay; only draw it for screens that opt in.
 		if (shouldRenderDarkBackground()) {
@@ -121,7 +126,11 @@ public abstract class AbstractSimiScreen extends Screen {
 	private void renderWidgets(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
 		for (GuiEventListener child : children())
 			if (child instanceof AbstractWidget widget)
+				//? if >=26.4 {
+				/*widget.extractRenderState(ms);
+				*///?} else {
 				widget.extractRenderState(ms, mouseX, mouseY, partialTicks);
+				//?}
 	}
 	//?} else if >=1.20 {
 	/*private void renderWidgets(GuiGraphics ms, int mouseX, int mouseY, float partialTicks) {

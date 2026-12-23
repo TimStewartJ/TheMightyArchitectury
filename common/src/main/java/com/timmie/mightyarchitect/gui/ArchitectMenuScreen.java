@@ -95,7 +95,10 @@ public class ArchitectMenuScreen extends Screen {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractRenderState(GuiGraphicsExtractor ms) {
+		float partialTicks = ms.deltaTracker().getGameTimeDeltaPartialTick(true);
+	*///?} else if >=26 {
 	public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
 		// Don't call super.render() - we don't want the dark background overlay
 		// This is an in-game menu that should show over the game world
@@ -118,7 +121,11 @@ public class ArchitectMenuScreen extends Screen {
 
 	//? if >=26 {
 	@Override
+	//? if >=26.4 {
+	/*public void extractBackground(GuiGraphicsExtractor graphics) {
+	*///?} else {
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	//?}
 		// Override to prevent the default dark background from being rendered
 		// This keeps the game world visible behind the menu
 	}
@@ -235,8 +242,13 @@ public class ArchitectMenuScreen extends Screen {
 		int x = mainWindow.getGuiScaledWidth() - menuWidth - 10;
 		int y = mainWindow.getGuiScaledHeight() - menuHeight;
 
+		//? if >=26.4 {
+		/*int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		*///?} else {
 		int mouseX = (int) (mc.mouseHandler.xpos() / mainWindow.getGuiScale());
 		int mouseY = (int) (mc.mouseHandler.ypos() / mainWindow.getGuiScale());
+		//?}
 
 		boolean sideways = false;
 		if ((mainWindow.getGuiScaledWidth() - 182) / 2 < menuWidth + 20) {

@@ -18,13 +18,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 //? if >=1.21.10 {
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-//?} else if >=1.21.6 {
-/*import net.minecraft.client.renderer.RenderPipelines;
-*///?} else if >=1.21.4 {
+//?} else if >=1.21.4 && <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
-*///?} else {
-/*
 *///?}
 import net.minecraft.network.chat.Component;
 
@@ -39,7 +34,11 @@ public class IconButton extends AbstractSimiWidget {
 	}
 
 	@Override
-	//? if >=26 {
+	//? if >=26.4 {
+	/*public void extractWidgetRenderState(GuiGraphicsExtractor ms) {
+		int mouseX = ms.mouseX();
+		int mouseY = ms.mouseY();
+	*///?} else if >=26 {
 	public void extractWidgetRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
 	//?} else if >=1.20 {
 	/*public void renderWidget(GuiGraphics ms, int mouseX, int mouseY, float partialTicks) {
@@ -58,12 +57,9 @@ public class IconButton extends AbstractSimiWidget {
 			ScreenResources button = (pressed || !active) ? button = ScreenResources.BUTTON_DOWN
 				: (isHovered) ? ScreenResources.BUTTON_HOVER : ScreenResources.BUTTON;
 
-			//? if >=26 {
-			ms.blit(RenderPipelines.GUI_TEXTURED, ScreenResources.BUTTON.location, getX(), getY(), (float) button.startX, (float) button.startY, button.width, button.height, 256, 256);
-			//?} else if >=1.21.6 {
-			/*// In 1.21.6, use RenderPipelines.GUI_TEXTURED for GUI texture rendering
-			ms.blit(RenderPipelines.GUI_TEXTURED, ScreenResources.BUTTON.location, getX(), getY(), (float) button.startX, (float) button.startY, button.width, button.height, 256, 256);
-			*///?} else if >=1.21.4 {
+			//? if >=1.21.6 {
+			button.draw(ms, getX(), getY());
+			//?} else if >=1.21.4 {
 			/*RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 			ScreenResources.BUTTON.bind();
 			ms.blit(RenderType::guiTextured, ScreenResources.GRAY.location, getX(), getY(), button.startX, button.startY, button.width, button.height, 256, 256);

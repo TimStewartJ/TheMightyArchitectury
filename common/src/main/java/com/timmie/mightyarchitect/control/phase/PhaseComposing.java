@@ -1,5 +1,6 @@
 package com.timmie.mightyarchitect.control.phase;
 
+import com.timmie.mightyarchitect.foundation.utility.Keyboard;
 import com.timmie.mightyarchitect.foundation.compat.McCompat;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -82,7 +83,7 @@ public class PhaseComposing extends PhaseBase implements IRenderGameOverlay {
 	@Override
 	public void onKey(int key, boolean released) {
 		//? if >=1.21.10 {
-		KeyEvent keyEvent = new KeyEvent(key, 0, 0);
+		KeyEvent keyEvent = Keyboard.press(key);
 		if (MightyClient.TOOL_MENU.matches(keyEvent)) {
 		//?} else {
 		/*if (MightyClient.TOOL_MENU.matches(key, 0)) {

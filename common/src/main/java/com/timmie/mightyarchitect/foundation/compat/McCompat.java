@@ -9,8 +9,11 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 *///?}
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-// 26.3 moved the GPU-facing types out of blaze3d and into com.mojang.renderpearl.api.
-//? if >=26.3 {
+// Vertex formats moved back to blaze3d in 26.4; primitive topology did not.
+//? if >=26.4 {
+/*import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
+*///?} else if >=26.3 {
 /*import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 *///?} else if >=26.2 {
@@ -246,6 +249,17 @@ public final class McCompat {
 		//?} else {
 		/*net.minecraft.Util.getPlatform().openFile(folder.toFile());
 		*///?}
+	}
+
+	public static StructureTemplate loadStructure(net.minecraft.world.level.Level level, net.minecraft.nbt.CompoundTag tag) {
+		var blocks = level.holderLookup(net.minecraft.core.registries.Registries.BLOCK);
+		//? if >=26.4 {
+		/*return StructureTemplate.load(blocks, tag);
+		*///?} else {
+		StructureTemplate template = new StructureTemplate();
+		template.load(blocks, tag);
+		return template;
+		//?}
 	}
 
 	// StructureBlockInfo became a record in 1.20; before that its position and state were public

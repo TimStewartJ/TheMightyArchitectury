@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.timmie.mightyarchitect.TheMightyArchitect;
 //? if >=26 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 //?} else if >=1.21.11 {
 /*import net.minecraft.client.gui.GuiGraphics;
@@ -168,9 +167,17 @@ public enum ScreenResources {
 	}
 
 	//? if >=26 {
+	private void blit(GuiGraphicsExtractor screen, int x, int y, int w, int h) {
+		//? if >=26.4 {
+		/*var pipeline = net.minecraft.client.gui.GuiPipeline.TEXTURED;
+		*///?} else {
+		var pipeline = net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+		//?}
+		screen.blit(pipeline, location, x, y, (float) startX, (float) startY, w, h, textureWidth, textureHeight);
+	}
+
 	public void draw(GuiGraphicsExtractor screen, int x, int y, int color) {
-		// The color parameter is currently ignored (per-quad tinting was removed); kept for API compatibility.
-		screen.blit(RenderPipelines.GUI_TEXTURED, location, x, y, (float) startX, (float) startY, width, height, textureWidth, textureHeight);
+		blit(screen, x, y, width, height);
 	//?} else if >=1.21.6 {
 	/*public void draw(GuiGraphics screen, int x, int y, int color) {
 		// In 1.21.6, RenderSystem color methods are removed
@@ -196,8 +203,7 @@ public enum ScreenResources {
 			for (int tileX = 0; tileX < areaWidth; tileX += width) {
 				int w = Math.min(width, areaWidth - tileX);
 				int h = Math.min(height, areaHeight - tileY);
-				screen.blit(RenderPipelines.GUI_TEXTURED, location, x + tileX, y + tileY,
-					(float) startX, (float) startY, w, h, textureWidth, textureHeight);
+				blit(screen, x + tileX, y + tileY, w, h);
 			}
 		}
 	}

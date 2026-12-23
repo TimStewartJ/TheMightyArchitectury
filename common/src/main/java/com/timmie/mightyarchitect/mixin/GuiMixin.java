@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * HUD hook, drawn after the vanilla overlay.
  * <p>
- * The target moves four times across the supported range: 1.20 replaced the raw PoseStack with
+ * The HUD entry point varies by version: 1.20 replaced the raw PoseStack with
  * GuiGraphics, 1.21 replaced the partial-tick float with DeltaTracker, 26.1 replaced the immediate
  * GUI pass with render-state extraction (renaming both the method and its graphics type), and 26.2
  * split the HUD out of Gui into its own class - Gui.extractRenderState became
@@ -39,7 +39,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 public class GuiMixin {
 
-	//? if >=26 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractRenderState", at = @At("TAIL"))
+	private void mightyarchitect$renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		ClientHooks.renderHud(graphics, graphics.deltaTracker());
+	}
+	*///?} else if >=26 {
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
 	private void mightyarchitect$renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker,
 		CallbackInfo ci) {

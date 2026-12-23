@@ -134,8 +134,12 @@ public class VecHelper {
 	}
 
 	public static Vec3 clampComponentWise(Vec3 vec, float maxLength) {
-		return new Vec3(Mth.clamp(vec.x, -maxLength, maxLength), Mth.clamp(vec.y, -maxLength, maxLength),
-			Mth.clamp(vec.z, -maxLength, maxLength));
+		return new Vec3(clampMagnitude(vec.x, maxLength), clampMagnitude(vec.y, maxLength),
+			clampMagnitude(vec.z, maxLength));
+	}
+
+	static double clampMagnitude(double value, double limit) {
+		return Math.min(Math.max(value, -limit), limit);
 	}
 
 	public static Vec3 project(Vec3 vec, Vec3 ontoVec) {

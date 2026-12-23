@@ -13,11 +13,9 @@ import com.mojang.blaze3d.vertex.MeshData;
 /*
 *///?}
 import com.mojang.blaze3d.vertex.PoseStack;
-//? if >=26.3 {
-/*import com.mojang.renderpearl.api.vertex.VertexFormat;
-*///?} else {
-import com.mojang.blaze3d.vertex.VertexFormat;
-//?}
+//? if <1.21 {
+/*import com.mojang.blaze3d.vertex.VertexFormat;
+*///?}
 import com.timmie.mightyarchitect.MightyClient;
 import com.timmie.mightyarchitect.control.compose.Cuboid;
 import com.timmie.mightyarchitect.foundation.compat.McCompat;
@@ -358,6 +356,9 @@ public class SchematicRenderer {
 		PoseStack ms = new PoseStack();
 		*///?}
 
+		//? if >=26.4 {
+		/*PoseStack.Pose quadPose = new PoseStack().last();
+		*///?}
 		int remaining = budget;
 		while (remaining > 0 && pendingPositions.hasNext()) {
 			remaining--;
@@ -394,8 +395,13 @@ public class SchematicRenderer {
 					continue;
 			*///?}
 
-					//? if >=26 {
+					//? if >=26.4 {
+					/*quadPose.pose().translation(x, y, z);
+					pendingBuffers.get(blockRenderLayer).putBakedQuad(quadPose, quad, instance);
+					*///?} else if >=26 {
 					pendingBuffers.get(blockRenderLayer).putBlockBakedQuad(x, y, z, quad, instance);
+					//?}
+					//? if >=26 {
 					pendingUsedLayers.add(blockRenderLayer);
 				};
 					//?} else if >=1.21 {

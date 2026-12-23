@@ -127,7 +127,9 @@ public class WrappedWorld extends Level implements BlockAndTintGetter {
 
 	public WrappedWorld(Level world) {
 		super((WritableLevelData) world.getLevelData(), world.dimension(), world.registryAccess(), world.dimensionTypeRegistration(),
-			//? if >=1.21.10 {
+			//? if >=26.4 {
+			/*world.isClientSide(), 0);
+			*///?} else if >=1.21.10 {
 			world.isClientSide(), false, 0L, 0);
 			//?} else if >=1.21.4 {
 			/*world.isClientSide, false, 0L, 0);
@@ -255,18 +257,16 @@ public class WrappedWorld extends Level implements BlockAndTintGetter {
 	*///?}
 		SoundSource category, float volume, float pitch) {}
 
-	//? if >=1.21.6 {
+	//? if >=1.21.6 && <26.4 {
 	@Override
-	//?} else {
-	/*
-	*///?}
 	public String gatherChunkSourceStats() {
-		//? if >=1.21.6 {
 		return world.gatherChunkSourceStats();
-		//?} else {
-		/*return null;
-		*///?}
 	}
+	//?} else if <1.21.6 {
+	/*public String gatherChunkSourceStats() {
+		return null;
+	}
+	*///?}
 
 	@Override
 	public Entity getEntity(int id) {
@@ -397,9 +397,15 @@ public class WrappedWorld extends Level implements BlockAndTintGetter {
 	*///?} else {
 	/*
 	*///?}
-	public Holder<Biome> getUncachedNoiseBiome(int p_225604_1_, int p_225604_2_, int p_225604_3_) {
-		return world.getUncachedNoiseBiome(p_225604_1_, p_225604_2_, p_225604_3_);
+	//? if >=26.4 {
+	/*public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+		return world.getUncachedBiome(x, y, z);
 	}
+	*///?} else {
+	public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
+		return world.getUncachedNoiseBiome(x, y, z);
+	}
+	//?}
 
 	@Override
 	public ChunkSource getChunkSource() {

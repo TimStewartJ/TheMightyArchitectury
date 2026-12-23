@@ -42,8 +42,12 @@ public class SpriteShiftEntry {
 	}
 
 	protected void loadTextures() {
-		//? if >=1.21.10 {
+		//? if >=26.4 {
+		/*TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS);
+		*///?} else if >=1.21.10 {
 		TextureAtlas atlas = (TextureAtlas) Minecraft.getInstance().getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS);
+		//?}
+		//? if >=1.21.10 {
 		original = atlas.getSprite(originalTextureLocation);
 		target = atlas.getSprite(targetTextureLocation);
 		//?} else if >=1.21.4 {
