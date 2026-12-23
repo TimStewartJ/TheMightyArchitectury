@@ -4,12 +4,16 @@ All notable changes to The Mighty Architectury. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One entry covers every Minecraft version
 the release ships for; version-specific notes say which versions they apply to.
 
-## [Unreleased]
+## [3.3.0] - 2026-12-23
 
 ### Added
 
 - **Minecraft 26.4 and 26.4.1** on Fabric and NeoForge (beta). Requires Java 25 and either Fabric Loader
   0.20.1 or newer with Fabric API, or NeoForge 26.4.0.19-beta or newer.
+- **Twelve new block palettes**, made by [BrigBryu](https://github.com/BrigBryu): Slate, Dark Oak,
+  Tavern, Mossy, Mangrove, Copper, Seaside, Amethyst, Green Palace, Red Palace, Cherry and Pale Oak.
+  Cherry needs Minecraft 1.20 or newer and Pale Oak needs 1.21.4 or newer; older versions leave them
+  out of the palette list.
 
 ## [3.2.2] - 2026-11-12
 

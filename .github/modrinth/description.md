@@ -31,6 +31,7 @@ Printing still happens from where you stand. A server running the mod only place
 | 1.21.1, 1.21.4, 1.21.6, 1.21.8, 1.21.10, 1.21.11 | ✅ | ✅ | |
 | 26.1, 26.2 | ✅ | ✅ | |
 | 26.3 | ✅ | ✅ | |
+| 26.4, 26.4.1 (beta) | ✅ | ✅ | |
 
 Each file lists exactly the Minecraft versions it was built and tested for, and loaders will refuse it
 on anything else — so pick the file that matches your version.
