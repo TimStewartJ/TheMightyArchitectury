@@ -8,7 +8,7 @@ the release ships for; version-specific notes say which versions they apply to.
 
 ### Added
 
-- **Minecraft 26.4** on Fabric and NeoForge (beta). Requires Java 25 and either Fabric Loader
+- **Minecraft 26.4 and 26.4.1** on Fabric and NeoForge (beta). Requires Java 25 and either Fabric Loader
   0.20.1 or newer with Fabric API, or NeoForge 26.4.0.19-beta or newer.
 
 ## [3.2.2] - 2026-11-12
